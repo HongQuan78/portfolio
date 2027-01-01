@@ -52,3 +52,58 @@ if (intro && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-redu
     intro.style.removeProperty('--star-y');
   });
 }
+
+// A keyboard-accessible preview gallery; no game runtime loads on the portfolio.
+const galleryTabs = [...document.querySelectorAll('.gallery-tab')];
+if (galleryTabs.length) {
+  const panel = document.getElementById('game-preview');
+  const screen = document.getElementById('gallery-screen');
+  const picture = document.getElementById('gallery-image');
+  const title = document.getElementById('gallery-title');
+  const engine = document.getElementById('gallery-engine');
+  const description = document.getElementById('gallery-description');
+  const highlights = document.getElementById('gallery-highlights');
+  const demo = document.getElementById('gallery-play');
+  function selectGame(tab, focus = false) {
+    for (const item of galleryTabs) {
+      const selected = item === tab;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      item.querySelector('.gallery-tab-arrow').textContent = selected ? '↗' : '→';
+    }
+    const data = tab.dataset;
+    panel.setAttribute('aria-labelledby', tab.id);
+    screen.className = 'gallery-screen ' + data.orientation;
+    screen.style.setProperty('--game-tone', data.tone);
+    picture.src = 'assets/' + data.game + '.webp';
+    picture.alt = data.title + ' title screen';
+    title.textContent = data.title;
+    engine.textContent = data.engine;
+    description.textContent = data.description;
+    highlights.replaceChildren(...data.highlights.split('|').map(text => {
+      const span = document.createElement('span');
+      span.textContent = text;
+      return span;
+    }));
+    demo.href = 'https://games.hongquan-dev.online/#/play/' + data.game;
+    if (focus) tab.focus();
+    if (panel.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panel.getAnimations().forEach(a => a.cancel());
+      panel.animate([{opacity:.72,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+    }
+  }
+  galleryTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectGame(tab));
+    tab.addEventListener('keydown', e => {
+      let next;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % galleryTabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + galleryTabs.length) % galleryTabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = galleryTabs.length - 1;
+      else return;
+      e.preventDefault();
+      selectGame(galleryTabs[next], true);
+    });
+  });
+}

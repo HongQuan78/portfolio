@@ -7,7 +7,7 @@
   <meta name="description" content="Vo Hong Quan — software developer in Ho Chi Minh City. Professional C#/.NET experience, software projects and personal game experiments.">
   <title>Vo Hong Quan — Software Developer</title>
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=20270101-editorial">
+  <link rel="stylesheet" href="style.css?v=20270101-gallery">
 </head>
 <body>
   <a class="skip-link" href="#home">Skip to content</a>
@@ -119,23 +119,68 @@
     </section>
     <section class="game-section" id="games" aria-labelledby="games-title">
       <div class="wrap game-inner">
-        <div class="section-head game-heading"><div><h2 id="games-title">Game playground<span class="name-period">.</span></h2><p>A spare-time hobby: six game prototypes exploring gameplay, art and interaction.</p></div><a class="button light" href="https://games.hongquan-dev.online/">Explore all games <span aria-hidden="true">↗</span></a></div>
-        <div class="game-grid">
-          <a class="game-card game-wide" href="https://games.hongquan-dev.online/#/play/last-doodle"><div class="game-art landscape"><img src="assets/last-doodle.webp" alt="Last Doodle title screen" width="780" height="440"></div><div class="game-copy"><div><span>Action · Phaser, TypeScript</span><h3>Last Doodle</h3><p>Gesture-based action roguelite.</p></div><span class="game-arrow" aria-hidden="true">↗</span></div></a>
-          <a class="game-card" href="https://games.hongquan-dev.online/#/play/dont-crack-me"><div class="game-art portrait-art dcm"><img src="assets/dont-crack-me.webp" alt="Don't Crack Me! title screen" width="440" height="780"></div><div class="game-copy"><div><span>Puzzle · PixiJS</span><h3>Don't Crack Me!</h3><p>Draw paths and solve physics puzzles.</p></div><span class="game-arrow" aria-hidden="true">↗</span></div></a>
-          <a class="game-card" href="https://games.hongquan-dev.online/#/play/split"><div class="game-art portrait-art split"><img src="assets/split.webp" alt="SPLIT Neon Run title screen" width="440" height="780"></div><div class="game-copy"><div><span>Arcade · Three.js</span><h3>SPLIT — Neon Run</h3><p>A 3D runner on neon glass tracks.</p></div><span class="game-arrow" aria-hidden="true">↗</span></div></a>
+        <div class="section-head game-heading">
+          <div><h2 id="games-title">Game playground<span class="name-period">.</span></h2><p>I build small games in my spare time, exploring different mechanics, art styles and technologies.</p></div>
+          <a class="text-link gallery-all" href="https://games.hongquan-dev.online/">Explore all games <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="game-extras"><article class="game-skills"><h3>Game development</h3><div class="tags"><span>Phaser</span><span>PixiJS</span><span>Three.js</span><span>Canvas</span><span>WebGL</span><span>Unity (university coursework)</span></div><a class="text-link" href="https://games.hongquan-dev.online/">See game projects ↗</a></article></div>
-        <div class="game-footer"><p>Personal, non-commercial technical demos for portfolio review, not official game releases.</p><a class="text-link" href="https://games.hongquan-dev.online/">See all six featured demos <span aria-hidden="true">↗</span></a></div>
+        <div class="game-gallery">
+          <div class="gallery-index" role="tablist" aria-label="Choose a game" aria-orientation="vertical">
+          <button type="button" class="gallery-tab active" id="game-tab-last-doodle" role="tab" aria-selected="true" aria-controls="game-preview" tabindex="0" data-game="last-doodle" data-title="Last Doodle" data-engine="Phaser · TypeScript · Capacitor" data-description="A hand-drawn action roguelite where gestures become spells. Survive enemy waves, defeat page bosses and choose upgrades." data-highlights="Gesture recognition|Roguelite progression|Daily challenge" data-tone="#e7d4a9" data-orientation="landscape">
+            <span class="gallery-thumb"><img src="assets/last-doodle.webp" alt="" loading="lazy" width="58" height="48"></span><span class="gallery-tab-copy"><strong>Last Doodle</strong><small>Action · Phaser</small></span><span class="gallery-tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="gallery-tab" id="game-tab-dont-crack-me" role="tab" aria-selected="false" aria-controls="game-preview" tabindex="-1" data-game="dont-crack-me" data-title="Don’t Crack Me!" data-engine="PixiJS · TypeScript · Android" data-description="Draw crayon trampolines to redirect a falling egg and guide it safely into a nest." data-highlights="Collision &amp; scoring|Physics puzzles" data-tone="#d0e4bb" data-orientation="portrait">
+            <span class="gallery-thumb"><img src="assets/dont-crack-me.webp" alt="" loading="lazy" width="58" height="48"></span><span class="gallery-tab-copy"><strong>Don’t Crack Me!</strong><small>Puzzle · PixiJS</small></span><span class="gallery-tab-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="gallery-tab" id="game-tab-split" role="tab" aria-selected="false" aria-controls="game-preview" tabindex="-1" data-game="split" data-title="SPLIT — Neon Run" data-engine="Three.js · JavaScript · Capacitor" data-description="A neon endless runner on winding glass tracks. Split into two spheres or merge to pass obstacles." data-highlights="3D rendering|Adaptive quality|Mobile input" data-tone="#72baf1" data-orientation="portrait">
+            <span class="gallery-thumb"><img src="assets/split.webp" alt="" loading="lazy" width="58" height="48"></span><span class="gallery-tab-copy"><strong>SPLIT — Neon Run</strong><small>Arcade · Three.js</small></span><span class="gallery-tab-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="gallery-tab" id="game-tab-slippy-pals" role="tab" aria-selected="false" aria-controls="game-preview" tabindex="-1" data-game="slippy-pals" data-title="Slippy Pals" data-engine="Phaser · TypeScript" data-description="Move three animals with a single swipe, each with different movement rules, and guide them to their matching treats." data-highlights="Breadth-first search|Generated puzzles|Undo &amp; hints" data-tone="#bedaf1" data-orientation="portrait">
+            <span class="gallery-thumb"><img src="assets/slippy-pals.webp" alt="" loading="lazy" width="58" height="48"></span><span class="gallery-tab-copy"><strong>Slippy Pals</strong><small>Puzzle · Phaser</small></span><span class="gallery-tab-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="gallery-tab" id="game-tab-tiny-helper" role="tab" aria-selected="false" aria-controls="game-preview" tabindex="-1" data-game="tiny-helper" data-title="Tiny Helpers" data-engine="JavaScript · Canvas · WebGL" data-description="Draw paths for tiny helpers to build bridges, springs and rescue formations. Bring lost friends home." data-highlights="Fixed-step simulation|Multi-character physics" data-tone="#e9c1b7" data-orientation="portrait">
+            <span class="gallery-thumb"><img src="assets/tiny-helper.webp" alt="" loading="lazy" width="58" height="48"></span><span class="gallery-tab-copy"><strong>Tiny Helpers</strong><small>Puzzle · Canvas</small></span><span class="gallery-tab-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="gallery-tab" id="game-tab-100-little-idiots" role="tab" aria-selected="false" aria-controls="game-preview" tabindex="-1" data-game="100-little-idiots" data-title="100 Little Idiots!" data-engine="TypeScript · Canvas 2D" data-description="A living island village with workers, resources, daily routines and independent little characters." data-highlights="Agent behavior|Resource simulation|Persistent state" data-tone="#b8ddc2" data-orientation="portrait">
+            <span class="gallery-thumb"><img src="assets/100-little-idiots.webp" alt="" loading="lazy" width="58" height="48"></span><span class="gallery-tab-copy"><strong>100 Little Idiots!</strong><small>Simulation · Canvas</small></span><span class="gallery-tab-arrow" aria-hidden="true">→</span>
+          </button>
+          </div>
+          <article class="gallery-panel" id="game-preview" role="tabpanel" aria-labelledby="game-tab-last-doodle">
+            <div class="gallery-screen landscape" id="gallery-screen" style="--game-tone:#e7d4a9">
+              <img id="gallery-image" src="assets/last-doodle.webp" alt="Last Doodle title screen" width="780" height="440" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <div class="gallery-caption-main">
+                <p class="gallery-engine" id="gallery-engine">Phaser · TypeScript · Capacitor</p>
+                <h3 id="gallery-title">Last Doodle</h3>
+                <p id="gallery-description">A hand-drawn action roguelite where gestures become spells. Survive enemy waves, defeat page bosses and choose upgrades.</p>
+                <div class="gallery-highlights" id="gallery-highlights"><span>Gesture recognition</span><span>Roguelite progression</span><span>Daily challenge</span></div>
+              </div>
+              <a class="gallery-play" id="gallery-play" href="https://games.hongquan-dev.online/#/play/last-doodle"><span aria-hidden="true" class="play-symbol">▶</span> View demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="game-footer"><p>Personal, non-commercial technical demos for portfolio review, not official game releases.</p><a class="text-link" href="https://games.hongquan-dev.online/">All six demos ↗</a></div>
+        <noscript><p class="game-footer"><a href="https://games.hongquan-dev.online/">Browse the full game portfolio ↗</a></p></noscript>
       </div>
     </section>
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-      <div class="contact-copy"><h2 id="contact-title">Let's build something.</h2><p>I'm happy to connect with recruiters, engineers and teams working on software.</p><div class="hero-actions"><a class="button light" href="mailto:vohongquan.dev@gmail.com">Send me an email <span aria-hidden="true">↗</span></a></div></div>
-      <div class="contact-links"><div class="email-line"><a href="mailto:vohongquan.dev@gmail.com">vohongquan.dev@gmail.com</a><button id="copy" aria-label="Copy email address">Copy</button></div><div id="copy-status" role="status" aria-live="polite"></div><div class="social"><a href="https://github.com/HongQuan78" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/vo-hong-quan/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
+      <div class="contact-copy"><h2 id="contact-title">Let's talk<span class="name-period">.</span></h2><p>I'm happy to connect with recruiters, engineers and teams working on software.</p></div>
+      <div class="contact-links">
+        <div class="email-line">
+          <a href="mailto:vohongquan.dev@gmail.com">vohongquan.dev@gmail.com <span aria-hidden="true">↗</span></a>
+          <button type="button" id="copy" aria-label="Copy email address">Copy</button>
+        </div>
+        <div id="copy-status" role="status" aria-live="polite"></div>
+        <div class="social">
+          <a href="https://github.com/HongQuan78" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/vo-hong-quan/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="Vo_Hong_Quan_CV.pdf?v=20261224" download="Vo_Hong_Quan_CV.pdf">Download CV ↓</a>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="wrap footer"><a class="brand" href="#home"><span>hongquan<span class="brand-period">.</span></span></a><p>© 2027 Vo Hong Quan</p><div><a href="https://games.hongquan-dev.online/">Game portfolio ↗</a><a href="#home">Back to top ↑</a></div></footer>
-  <script src="script.js?v=20270101-editorial"></script>
+  <script src="script.js?v=20270101-gallery"></script>
   <script type="module" src="scene.bundle.js?v=20270101-intro"></script>
 </body>
 </html>
