@@ -1,65 +1,83 @@
-/* Original HQ monogram, built from procedural geometry. Three.js (MIT). */
+/* Lightweight, original interactive constellation background. Three.js (MIT). */
 import * as THREE from 'three';
 
-const el = document.querySelector('#scene-canvas');
-const visual = document.querySelector('#studio-visual');
+const mount = document.querySelector('#intro-background');
+const intro = document.querySelector('#about');
 const toggle = document.querySelector('#motion-toggle');
-const hint = document.querySelector('#scene-hint');
-if (el && visual) init().catch(() => { hint.textContent = 'HQ · 3D monogram'; });
+if(mount && intro && toggle) init().catch(()=>{mount.replaceChildren();toggle.hidden=true});
 
 async function init(){
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches, visible = true, frame = 0, last = 0, start = performance.now();
-  const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.4;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=reduced.matches,visible=true,frame=0,last=0,width=1,height=1,aspect=1,clock=0;
+  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.4));
+  renderer.setClearColor(0xffffff,0);
   renderer.domElement.setAttribute('aria-hidden','true');
-  el.appendChild(renderer.domElement);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35,1,.1,60);
-  camera.position.set(0,0.25,10.3);
-  camera.lookAt(0,0,0);
-  scene.add(new THREE.HemisphereLight(0xd9edff,0x142855,2.5));
-  const key = new THREE.DirectionalLight(0xffffff,4);key.position.set(-3,5,7);scene.add(key);
-  const rim = new THREE.DirectionalLight(0x46aaff,4.3);rim.position.set(4,1,-4);scene.add(rim);
-  const fill = new THREE.PointLight(0x78bfff,10,16);fill.position.set(0,-3,4);scene.add(fill);
-  const group = new THREE.Group();scene.add(group);
-  const white = new THREE.MeshPhysicalMaterial({color:0xcde5ff,metalness:.27,roughness:.22,clearcoat:1,clearcoatRoughness:.18});
-  const blue = new THREE.MeshPhysicalMaterial({color:0x2178ee,metalness:.3,roughness:.22,clearcoat:1,clearcoatRoughness:.15});
-  function box(w,h,d,material,x,y,z,rotation=0){
-    const r=.075; const sh=new THREE.Shape();const x0=-w/2,y0=-h/2;
-    sh.moveTo(x0+r,y0);sh.lineTo(x0+w-r,y0);sh.quadraticCurveTo(x0+w,y0,x0+w,y0+r);sh.lineTo(x0+w,y0+h-r);sh.quadraticCurveTo(x0+w,y0+h,x0+w-r,y0+h);sh.lineTo(x0+r,y0+h);sh.quadraticCurveTo(x0,y0+h,x0,y0+h-r);sh.lineTo(x0,y0+r);sh.quadraticCurveTo(x0,y0,x0+r,y0);
-    const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.035,bevelThickness:.035,curveSegments:8});geo.translate(0,0,-d/2);
-    const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.rotation.z=rotation;group.add(mesh);
+  mount.appendChild(renderer.domElement);
+  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-5,5,3,-3,.1,40);
+  camera.position.z=12;
+  const N=66,positions=new Float32Array(N*3),base=[],sizes=new Float32Array(N),opacity=new Float32Array(N);
+  let seed=7826;function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+  for(let i=0;i<N;i++){
+    const x=random(),y=random(),z=(random()-.5)*1.2;
+    base.push({x,y,z,phase:random()*Math.PI*2,speed:.28+random()*.35});
+    sizes[i]=2.8+random()*4.2;opacity[i]=.19+random()*.30;
   }
-  box(.34,1.64,.46,white,-1.38,0,0);
-  box(.34,1.64,.46,white,-.38,0,0);
-  box(.92,.31,.46,white,-.88,0,0);
-  const q=new THREE.Mesh(new THREE.TorusGeometry(.70,.205,28,96),blue);q.position.set(.89,0,0);q.scale.z=1.28;group.add(q);
-  box(.28,.65,.47,blue,1.37,-.51,.04,Math.PI/4);
-  const dot=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),white);dot.position.set(1.95,-.78,.02);group.add(dot);
-  const rings=new THREE.Group();scene.add(rings);
-  const lineMaterial=new THREE.MeshBasicMaterial({color:0x588fd4,transparent:true,opacity:.36});
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.4,.011,8,120),lineMaterial);ring.rotation.set(.76,.32,.35);rings.add(ring);
-  const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.76,.008,6,120),lineMaterial.clone());ring2.material.opacity=.23;ring2.rotation.set(1.12,.18,-.67);rings.add(ring2);
-  const orbitDots=new THREE.Group();rings.add(orbitDots);
-  for(let i=0;i<5;i++){const n=new THREE.Mesh(new THREE.SphereGeometry(i===0?.065:.028,12,8),new THREE.MeshBasicMaterial({color:i===0?0xa6d9ff:0x4d91e5}));const a=i*1.256;n.position.set(Math.cos(a)*2.4,Math.sin(a)*2.4,0);orbitDots.add(n)}
-  orbitDots.rotation.copy(ring.rotation);
-  const target=new THREE.Vector2(.1,-.12),rotation=new THREE.Vector2(.1,-.12);
-  function resize(){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=w/h<1?12.5:10.3;camera.updateProjectionMatrix();draw(performance.now(),true)}
-  function draw(now,force=false){if(!force && now-last<30)return;last=now;const t=paused?0:(now-start)*.001;rotation.lerp(target,.055);group.rotation.x=rotation.x+.055*Math.sin(t*.6);group.rotation.y=rotation.y+.11*Math.sin(t*.72);group.rotation.z=-.045;group.position.y=paused?0:Math.sin(t*.8)*.085;rings.rotation.y=paused?.13:t*.10;renderer.render(scene,camera)}
-  function loop(now){frame=0;if(!visible||paused||document.hidden)return;draw(now);frame=requestAnimationFrame(loop)}
-  function restart(){if(frame)cancelAnimationFrame(frame);frame=0;if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(loop);else draw(performance.now(),true)}
-  visual.addEventListener('pointermove',e=>{if(paused)return;const r=visual.getBoundingClientRect();target.set(Math.max(-.4,Math.min(.4,(.5-(e.clientY-r.top)/r.height)*.7)),Math.max(-.5,Math.min(.5,((e.clientX-r.left)/r.width-.5)*.95)));});
-  visual.addEventListener('pointerleave',()=>target.set(.1,-.12));
-  toggle.hidden=false;toggle.textContent=paused?'Play motion':'Pause motion';toggle.setAttribute('aria-pressed',String(paused));
-  toggle.addEventListener('click',()=>{paused=!paused;toggle.textContent=paused?'Play motion':'Pause motion';toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play 3D motion':'Pause 3D motion');restart()});
-  reduced.addEventListener('change',e=>{paused=e.matches;toggle.textContent=paused?'Play motion':'Pause motion';toggle.setAttribute('aria-pressed',String(paused));restart()});
-  if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;restart()},{threshold:.02}).observe(visual);
-  if('ResizeObserver'in window)new ResizeObserver(resize).observe(el);else addEventListener('resize',resize);
+  const geom=new THREE.BufferGeometry();
+  geom.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  geom.setAttribute('aSize',new THREE.BufferAttribute(sizes,1));
+  geom.setAttribute('aOpacity',new THREE.BufferAttribute(opacity,1));
+  const mat=new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,
+    uniforms:{pixelRatio:{value:renderer.getPixelRatio()}},
+    vertexShader:`attribute float aSize;attribute float aOpacity;varying float vOpacity;uniform float pixelRatio;void main(){vOpacity=aOpacity;gl_PointSize=aSize*pixelRatio;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying float vOpacity;void main(){float d=length(gl_PointCoord-vec2(.5));float a=(1.-smoothstep(.30,.49,d))*vOpacity;gl_FragColor=vec4(.19,.46,.90,a);}`
+  });
+  const dots=new THREE.Points(geom,mat);dots.frustumCulled=false;scene.add(dots);
+  const maxLines=N*11,linePos=new Float32Array(maxLines*6),lineCol=new Float32Array(maxLines*8);
+  const lg=new THREE.BufferGeometry();
+  lg.setAttribute('position',new THREE.BufferAttribute(linePos,3));
+  lg.setAttribute('aColor',new THREE.BufferAttribute(lineCol,4));
+  const lm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`attribute vec4 aColor;varying vec4 vColor;void main(){vColor=aColor;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec4 vColor;void main(){gl_FragColor=vColor;}`});
+  const lines=new THREE.LineSegments(lg,lm);lines.frustumCulled=false;scene.add(lines);
+  const pointer=new THREE.Vector2(100,100),target=new THREE.Vector2(100,100);
+  let active=false,pulse={x:0,y:0,time:-10};
+  function update(t){
+    pointer.lerp(target,.11);
+    for(let i=0;i<N;i++){
+      const b=base[i];let x=(b.x-.5)*aspect*9.8+Math.sin(t*b.speed+b.phase)*.27;
+      let y=(.5-b.y)*5.8+Math.cos(t*b.speed*.76+b.phase)*.22;
+      if(active){const dx=x-pointer.x,dy=y-pointer.y,d=Math.hypot(dx,dy);if(d<1.15&&d>.001){const push=(1-d/1.15)*.43;x+=dx/d*push;y+=dy/d*push;}}
+      const age=t-pulse.time;if(age>=0&&age<1.05){const dx=x-pulse.x,dy=y-pulse.y,d=Math.hypot(dx,dy);if(d>.001){const ring=Math.exp(-Math.pow((d-age*3.1)*3.8,2))*(1-age/1.05)*.24;x+=dx/d*ring;y+=dy/d*ring;}}
+      positions[i*3]=x;positions[i*3+1]=y;positions[i*3+2]=b.z;
+    }
+    geom.attributes.position.needsUpdate=true;
+    const activeCount=aspect<.85?32:N;geom.setDrawRange(0,activeCount);
+    let count=0;const limit=aspect>1.5?1.25:aspect<.85?.77:1.05;
+    for(let i=0;i<activeCount;i++)for(let j=i+1;j<activeCount;j++){
+      const a=i*3,b=j*3,d=Math.hypot(positions[a]-positions[b],positions[a+1]-positions[b+1]);
+      if(d>limit||count>=maxLines)continue;
+      const alpha=.14*(1-d/limit);
+      for(let k=0;k<3;k++){linePos[count*6+k]=positions[a+k];linePos[count*6+3+k]=positions[b+k]}
+      for(let k=0;k<2;k++){const p=count*8+k*4;lineCol[p]=.22;lineCol[p+1]=.49;lineCol[p+2]=.9;lineCol[p+3]=alpha}
+      count++;
+    }
+    lg.setDrawRange(0,count*2);lg.attributes.position.needsUpdate=true;lg.attributes.aColor.needsUpdate=true;
+    renderer.render(scene,camera);
+  }
+  function resize(){width=mount.clientWidth;height=mount.clientHeight;if(!width||!height)return;aspect=width/height;camera.left=-3*aspect;camera.right=3*aspect;camera.top=3;camera.bottom=-3;camera.updateProjectionMatrix();renderer.setSize(width,height,false);update(clock);}
+  function step(now){frame=0;if(paused||!visible||document.hidden)return;if(!last||now-last>=33){clock+=last?Math.min((now-last)/1000,.08):0;last=now;update(clock)}frame=requestAnimationFrame(step)}
+  function restart(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(step);else update(clock)}
+  function updatePointer(e){const r=mount.getBoundingClientRect();target.set(((e.clientX-r.left)/r.width-.5)*6*aspect,(.5-(e.clientY-r.top)/r.height)*6);if(!active)pointer.copy(target);active=true}
+  intro.addEventListener('pointermove',e=>{if(!paused)updatePointer(e)},{passive:true});
+  intro.addEventListener('pointerleave',()=>{active=false;target.set(100,100)},{passive:true});
+  intro.addEventListener('pointerdown',e=>{if(paused||e.target.closest('a,button'))return;updatePointer(e);pulse={x:target.x,y:target.y,time:clock}},{passive:true});
+  function setToggle(){toggle.textContent=paused?'Play background':'Pause background';toggle.setAttribute('aria-pressed',String(paused))}
+  toggle.hidden=false;setToggle();toggle.addEventListener('click',()=>{paused=!paused;setToggle();restart()});
+  reduced.addEventListener('change',e=>{paused=e.matches;setToggle();restart()});
+  if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;restart()},{threshold:.02}).observe(intro);
+  if('ResizeObserver'in window)new ResizeObserver(resize).observe(mount);else addEventListener('resize',resize);
   document.addEventListener('visibilitychange',restart);
-  renderer.domElement.addEventListener('webglcontextlost',()=>{visible=false;restart();visual.classList.remove('scene-ready');toggle.hidden=true;hint.textContent='HQ · 3D monogram'});
-  resize();visual.classList.add('scene-ready');restart();
+  renderer.domElement.addEventListener('webglcontextlost',()=>{visible=false;restart();mount.replaceChildren();toggle.hidden=true});
+  resize();intro.classList.add('background-ready');restart();
 }
