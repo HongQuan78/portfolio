@@ -1,5 +1,31 @@
-const nav=document.querySelector('#nav'),menu=document.querySelector('#menu');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
-document.querySelectorAll('.filters button').forEach(button=>{button.setAttribute('aria-pressed',String(button.classList.contains('active')));button.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});document.querySelectorAll('.project').forEach(p=>p.hidden=button.dataset.filter!=='all'&&p.dataset.category!==button.dataset.filter)})});
-document.querySelector('#copy').addEventListener('click',async()=>{const status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText('vohongquan.dev@gmail.com');status.textContent='Email copied to clipboard.'}catch{status.textContent='Select and copy the email address manually.'}});
+const nav = document.querySelector('#nav');
+const menu = document.querySelector('#menu');
+function closeMenu() {
+  nav.classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+}
+menu.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menu.setAttribute('aria-expanded', String(open));
+});
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
+const filters = [...document.querySelectorAll('.filters button')];
+const projects = [...document.querySelectorAll('.project')];
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(b => {
+    const active = b === button;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+  projects.forEach(p => { p.hidden = button.dataset.filter !== 'all' && p.dataset.category !== button.dataset.filter; });
+}));
+document.querySelector('#copy').addEventListener('click', async () => {
+  const status = document.querySelector('#copy-status');
+  try {
+    await navigator.clipboard.writeText('vohongquan.dev@gmail.com');
+    status.textContent = 'Email copied.';
+  } catch {
+    status.textContent = 'Select the email address to copy it.';
+  }
+});
