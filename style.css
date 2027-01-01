@@ -341,3 +341,20 @@ nav a.games-nav{border:0;background:#e8efff;border-radius:7px;padding:8px 13px;c
 .intro-copy .social a{color:#e4eeff}
 #experience .experience-meta strong{color:#fff}
 @media(max-width:360px){.intro-copy h1{font-size:38px}.intro-copy .social{gap:12px}.intro-layout{gap:20px}.intro-copy .hero-actions{flex-wrap:wrap}}
+/* A lightweight pointer-responsive star field when WebGL is unavailable. */
+.intro-section:not(.background-ready) .intro-background::before{
+  content:"";position:absolute;inset:-24px;opacity:.75;
+  background:
+    radial-gradient(circle at 72% 9%,#b9d7ff 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 83% 14%,#b9d7ff 0 2px,transparent 3px),
+    radial-gradient(circle at 93% 25%,#b9d7ff 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 59% 17%,#b9d7ff 0 1px,transparent 2px),
+    radial-gradient(circle at 96% 50%,#b9d7ff 0 2px,transparent 3px),
+    radial-gradient(circle at 60% 76%,#b9d7ff 0 2px,transparent 3px),
+    radial-gradient(circle at 72% 91%,#b9d7ff 0 2px,transparent 3px),
+    radial-gradient(circle at 37% 92%,#b9d7ff 0 1px,transparent 2px),
+    radial-gradient(circle at 10% 5%,#b9d7ff 0 1px,transparent 2px),
+    radial-gradient(circle at 15% 91%,#b9d7ff 0 1px,transparent 2px);
+  transform:translate(var(--star-x,0px),var(--star-y,0px));transition:transform .4s ease-out;
+}
+@media(prefers-reduced-motion:reduce){.intro-section .intro-background::before{transform:none!important;transition:none!important}}

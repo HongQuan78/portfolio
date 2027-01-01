@@ -38,3 +38,17 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }), {threshold: 0.13});
   document.querySelectorAll('.project, .game-card, .experience-item, .skill-grid article, .credentials article').forEach(el => observer.observe(el));
 }
+
+const intro = document.querySelector('.intro-section');
+if (intro && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  intro.addEventListener('pointermove', e => {
+    if (intro.classList.contains('background-ready')) return;
+    const rect = intro.getBoundingClientRect();
+    intro.style.setProperty('--star-x', ((e.clientX - rect.left) / rect.width * 28 - 14) + 'px');
+    intro.style.setProperty('--star-y', ((e.clientY - rect.top) / rect.height * 20 - 10) + 'px');
+  });
+  intro.addEventListener('pointerleave', () => {
+    intro.style.removeProperty('--star-x');
+    intro.style.removeProperty('--star-y');
+  });
+}
