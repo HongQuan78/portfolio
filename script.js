@@ -29,3 +29,12 @@ document.querySelector('#copy').addEventListener('click', async () => {
     status.textContent = 'Select the email address to copy it.';
   }
 });
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('reveal-in');
+      observer.unobserve(entry.target);
+    }
+  }), {threshold: 0.13});
+  document.querySelectorAll('.project, .game-card, .experience-item, .skill-grid article, .credentials article').forEach(el => observer.observe(el));
+}
